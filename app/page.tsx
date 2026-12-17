@@ -5,6 +5,7 @@ import { FiLinkedin, FiMail, FiArrowDown } from 'react-icons/fi'
 import headshot from "../public/headshot.png";
 import DotGrid from '../components/DotGrid';
 import { useState } from "react";
+import ProjectCard from "../components/project_card";
 
 const sections = ["education", "experience", "projects", "connect"];
 
@@ -67,12 +68,15 @@ export default function Home() {
           )}
           {page === "experience" && (
             <div>
-              
+              <ProjectCard title="Google" description="Incoming Software Engineering Intern for Summer 2027 on the YouTube Infra team." imageSrc="/googlei.png" iconSrc="/google.jpg" projectLink="https://www.youtube.com/" />
+              <ProjectCard title="Amazon" description="Incoming Software Development Engineer Intern for Winter 2027 on the Prime Video team." imageSrc="/amazoni.png" iconSrc="/amazon.png" projectLink="https://www.primevideo.com/" />
+              <ProjectCard title="SharkNinja" description="Worked on a backend overhaul and migration, alongside internal tooling for industrial designer teams." imageSrc="/sni.jpeg" iconSrc="/sn.png" projectLink="https://www.sharkninja.com/" />
+              <ProjectCard title="Boston University" description="Worked on an education product for interactive video lessons and in-person assessments, current used by professors and hundreds of students." imageSrc="/bui.png" iconSrc="/bu.jpg" projectLink="https://checkd.cloud/splash" />
             </div>
           )}
           {page === "projects" && (
             <div>
-              
+              <ProjectCard title="Sipy" description="A social media platform for sharing and discovering cafes in your local area, similar to Beli" imageSrc="/sipy.png" iconSrc="/sipy-icon.png" projectLink="https://www.sipy.com/" />
             </div>
           )}
           {page === "connect" && (
