@@ -9,6 +9,12 @@ import ProjectCard from "../components/project_card";
 
 const sections = ["education", "experience", "projects", "connect"];
 
+const profileLinks = [
+  { href: "https://www.linkedin.com/in/nisent02/", label: "linkedin", icon: FiLinkedin },
+  { href: "mailto:nithin.senthilvel@gmail.com", label: "send me an email", icon: FiMail },
+  { href: "/resume.pdf", label: "download my resume", icon: FiArrowDown, download: true },
+];
+
 export default function Home() {
 
   const [page, setPage] = useState("education");
@@ -35,17 +41,17 @@ export default function Home() {
           I&apos;m a student/software engineer with experience and interest in backend systems, AI infra, and product.
         </p>
         <div className="mt-4 flex flex-row gap-4">
-          <a href="https://www.linkedin.com/in/nisent02/" aria-label="LinkedIn">
-            <FiLinkedin size={18} />
+          {profileLinks.map(({ href, label, icon: Icon, download }) => (
+            <a key={href} href={href} download={download} aria-label={label} className="group relative">
+              <Icon size={18} aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute top-full left-1/2 z-20 mt-2 -translate-x-1/2 rounded-md bg-slate-800 px-2 py-1 text-xs whitespace-nowrap text-white shadow-sm group-hover:visible group-focus-visible:visible"
+              >
+                {label}
+              </span>
           </a>
-
-          <a href="mailto:nithin.senthilvel@gmail.com" aria-label="Send me an email">
-            <FiMail size={18} />
-          </a>
-
-          <a href="/resume.pdf" download aria-label="Download my résumé">
-            <FiArrowDown size={18} />
-          </a>
+          ))}
         </div>
         <div className="mt-12 grid grid-cols-2 gap-2 rounded-xl bg-neutral-100 p-2 shadow-md sm:flex sm:gap-4">
           {sections.map((section) => (
@@ -76,7 +82,8 @@ export default function Home() {
           )}
           {page === "projects" && (
             <div>
-              <ProjectCard title="Sipy" description="A social media platform for sharing and discovering cafes in your local area, similar to Beli" imageSrc="/sipy.png" iconSrc="/sipy-icon.png" projectLink="https://www.sipy.com/" />
+              <ProjectCard title="Sipy" description="A social media platform for sharing and discovering cafes in your local area, similar to Beli" imageSrc="/sipyi.png" additionalImageSrcs={["/sipyi2.png", "/sipyi3.png"]} iconSrc="/sipy.png" projectLink="https://www.sipy.com/" previewType="phone" />
+              <ProjectCard title="Clothify" description="A personal wardrobe management app where you can randomize outfits and see how new pieces fit into your existing wardrobe." imageSrc="/clothifyi.png" iconSrc="/clothify.png" projectLink="https://github.com/NSENT01/Clothify" />
             </div>
           )}
           {page === "connect" && (
