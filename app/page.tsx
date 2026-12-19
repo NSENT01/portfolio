@@ -1,7 +1,7 @@
 'use client';
 
 import Image from "next/image";
-import { FiLinkedin, FiMail, FiArrowDown } from 'react-icons/fi'
+import { FiLinkedin, FiMail, FiFileText } from 'react-icons/fi'
 import headshot from "../public/headshot.png";
 import DotGrid from '../components/DotGrid';
 import { useState } from "react";
@@ -11,9 +11,14 @@ import EducationCard from "../components/education_card";
 const sections = ["education", "experience", "projects", "connect"];
 
 const profileLinks = [
-  { href: "https://www.linkedin.com/in/nisent02/", label: "linkedin", icon: FiLinkedin },
-  { href: "mailto:nithin.senthilvel@gmail.com", label: "send me an email", icon: FiMail },
-  { href: "/resume.pdf", label: "download my resume", icon: FiArrowDown, download: true },
+  { href: "https://www.linkedin.com/in/nisent02/", label: "LinkedIn", tooltip: "linkedin", icon: FiLinkedin },
+  { href: "mailto:nithin.senthilvel@gmail.com", label: "Send me an email", tooltip: "send me an email", icon: FiMail },
+  {
+    href: "mailto:nithin.senthilvel@gmail.com?subject=Resume%20Request&body=Hi%20Nithin%2C%0D%0A%0D%0AI%27d%20like%20to%20request%20a%20copy%20of%20your%20resume.%0D%0A%0D%0AThanks!",
+    label: "Request my resume",
+    tooltip: "request my resume",
+    icon: FiFileText,
+  },
 ];
 
 export default function Home() {
@@ -42,14 +47,14 @@ export default function Home() {
           I&apos;m a student/software engineer with experience and interest in backend systems, AI infra, and product.
         </p>
         <div className="mt-4 flex flex-row gap-4">
-          {profileLinks.map(({ href, label, icon: Icon, download }) => (
-            <a key={href} href={href} download={download} aria-label={label} className="group relative">
+          {profileLinks.map(({ href, label, tooltip, icon: Icon }) => (
+            <a key={href} href={href} aria-label={label} className="group relative">
               <Icon size={18} aria-hidden="true" />
               <span
                 aria-hidden="true"
                 className="pointer-events-none invisible absolute top-full left-1/2 z-20 mt-2 -translate-x-1/2 rounded-md bg-slate-800 px-2 py-1 text-xs whitespace-nowrap text-white shadow-sm group-hover:visible group-focus-visible:visible"
               >
-                {label}
+                {tooltip}
               </span>
           </a>
           ))}
@@ -93,9 +98,19 @@ export default function Home() {
             </div>
           )}
           {page === "connect" && (
-            <div>
-              
-            </div>
+            <ul aria-label="Connect links" className="divide-y divide-neutral-300/70">
+              {profileLinks.map(({ href, label, icon: Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="flex items-center gap-3 rounded-sm px-2 py-4 text-base font-medium text-neutral-700 transition-colors hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                  >
+                    <Icon size={18} aria-hidden="true" className="shrink-0" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </main>
