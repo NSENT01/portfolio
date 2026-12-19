@@ -87,8 +87,8 @@ export default function Home() {
           )}
           {page === "experience" && (
             <div>
-              <ProjectCard title="Google" description="Incoming Software Engineering Intern for Summer 2027 on the YouTube Infra team." imageSrc="/googlei.png" iconSrc="/google.jpg" projectLink="https://www.youtube.com/" />
-              <ProjectCard title="Amazon" description="Incoming Software Development Engineer Intern for Winter 2027 on the Prime Video team." imageSrc="/amazoni.png" iconSrc="/amazon.png" projectLink="https://www.primevideo.com/" />
+              <ProjectCard title="Google" description="Incoming Software Engineering Intern for Summer 2027 on the YouTube Infra team." imageSrc="/googlei.png" iconSrc="/google.jpg" projectLink="https://www.youtube.com/" showVisitButton={false} />
+              <ProjectCard title="Amazon" description="Incoming Software Development Engineer Intern for Winter 2027 on the Prime Video team." imageSrc="/amazoni.png" iconSrc="/amazon.png" projectLink="https://www.primevideo.com/" showVisitButton={false} />
               <ProjectCard title="SharkNinja" description="Worked on a backend overhaul and migration, alongside internal tooling for industrial designer teams." imageSrc="/sni.jpeg" iconSrc="/sn.png" projectLink="https://www.sharkninja.com/" />
               <ProjectCard title="Boston University" description="Worked on an education product for interactive video lessons and in-person assessments, current used by professors and hundreds of students." imageSrc="/bui.png" iconSrc="/bu.jpg" projectLink="https://checkd.cloud/splash" />
             </div>

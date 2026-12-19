@@ -8,10 +8,11 @@ type ProjectCardProps = {
   additionalImageSrcs?: readonly string[];
   iconSrc: string;
   projectLink: string;
+  showVisitButton?: boolean;
   previewType?: "website" | "phone";
 };
 
-export default function ProjectCard({ title, description, imageSrc, additionalImageSrcs = [], iconSrc, projectLink, previewType = "website" }: ProjectCardProps) {
+export default function ProjectCard({ title, description, imageSrc, additionalImageSrcs = [], iconSrc, projectLink, showVisitButton = true, previewType = "website" }: ProjectCardProps) {
   const isPhonePreview = previewType === "phone";
   const phoneScreenshots = [imageSrc, ...additionalImageSrcs];
   const desktopColumns = isPhonePreview && phoneScreenshots.length > 2
@@ -28,14 +29,16 @@ export default function ProjectCard({ title, description, imageSrc, additionalIm
           <h2 className="text-xl font-semibold">{title}</h2>
           <p className="mt-2 text-base text-neutral-600">{description}</p>
         </div>
-        <a
-          href={projectLink}
-          aria-label={`Visit ${title} site`}
-          className="mt-4 inline-flex shrink-0 items-center gap-2 self-start rounded-md border border-blue-400 bg-transparent px-3 py-2 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-        >
-          Visit Site
-          <FiArrowUpRight aria-hidden="true" className="size-4" />
-        </a>
+        {showVisitButton && (
+          <a
+            href={projectLink}
+            aria-label={`Visit ${title} site`}
+            className="mt-4 inline-flex shrink-0 items-center gap-2 self-start rounded-md border border-blue-400 bg-transparent px-3 py-2 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-400 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Visit Site
+            <FiArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+        )}
       </div>
       <div className={`relative -mr-5 -mb-5 min-h-0 min-w-0 overflow-hidden rounded-tl-lg rounded-br-md shadow-[-6px_-6px_16px_#0f172a14] sm:-mr-6 sm:-mb-6 ${isPhonePreview ? "bg-slate-100" : ""}`}>
         {isPhonePreview ? (
