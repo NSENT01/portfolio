@@ -6,6 +6,7 @@ import headshot from "../public/headshot.png";
 import DotGrid from '../components/DotGrid';
 import { useState } from "react";
 import ProjectCard from "../components/project_card";
+import EducationCard from "../components/education_card";
 
 const sections = ["education", "experience", "projects", "connect"];
 
@@ -69,7 +70,12 @@ export default function Home() {
         <div className="mt-8">
           {page === "education" && (
             <div>
-              
+              <EducationCard
+                school="Boston University"
+                degree="Bachelor of Arts in Computer Science"
+                dates="August 2024 – May 2028"
+                iconSrc="/bu.jpg"
+              />
             </div>
           )}
           {page === "experience" && (
