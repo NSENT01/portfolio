@@ -8,7 +8,7 @@ import { useState } from "react";
 import ProjectCard from "../components/project_card";
 import EducationCard from "../components/education_card";
 
-const sections = ["education", "experience", "projects", "connect"];
+const sections = ["experience", "projects", "education", "connect"];
 
 const profileLinks = [
   { href: "https://www.linkedin.com/in/nisent02/", label: "LinkedIn", tooltip: "linkedin", title: "LinkedIn", detail: "nisent02", icon: FiLinkedin },
@@ -25,7 +25,7 @@ const profileLinks = [
 
 export default function Home() {
 
-  const [page, setPage] = useState("education");
+  const [page, setPage] = useState("experience");
 
   return (
     <div className="relative isolate">
